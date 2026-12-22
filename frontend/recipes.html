@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Recommendations — FridgeChef</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header fade-up">
+        <div class="page-header-text">
+          <h1>Recipe Recommendations</h1>
+          <p>Ranked automatically from highest to lowest ingredient match percentage.</p>
+        </div>
+        <a href="inventory.html" class="btn btn-secondary">Update My Fridge</a>
+      </div>
+
+      <div id="recipes-info-banner"></div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar fade-up">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="recipe-search" class="form-control" placeholder="Search recipes by name...">
+        </div>
+        <select id="recipe-category-filter" class="form-control">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="recipe-match-filter" class="form-control">
+          <option value="0">Any Match %</option>
+          <option value="25">25%+ Match</option>
+          <option value="50">50%+ Match</option>
+          <option value="75">75%+ Match</option>
+          <option value="100">100% Ready to Cook</option>
+        </select>
+      </div>
+
+      <!-- Recipe Grid -->
+      <div class="recipes-grid" id="recipes-grid">
+        <div class="loading-state" style="grid-column: 1 / -1;">
+          <div class="spinner"></div>
+          Matching recipes with your fridge...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/recipes.js"></script>
+</body>
+</html>

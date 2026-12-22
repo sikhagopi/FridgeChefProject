@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — FridgeChef</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="auth-wrapper">
+    <div class="auth-shell fade-up">
+      <div class="auth-visual">
+        <img src="/assets/images/vegetable-omelette.jpg" alt="Freshly prepared vegetable omelette">
+        <div class="auth-visual-overlay">
+          <h2>Welcome back to your smart kitchen.</h2>
+          <p>Check what’s expiring soon and see which recipes you can make right now.</p>
+        </div>
+      </div>
+
+      <div class="auth-form-panel">
+        <h1>Sign in</h1>
+        <p class="auth-subtitle">Access your fridge inventory, recipe matches, and favourites.</p>
+
+        <div class="form-error" id="auth-error"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-btn">
+            Login to FridgeChef
+          </button>
+        </form>
+
+        <div class="demo-hint">
+          <strong>Sample accounts:</strong><br>
+          User: <code>user@fridgechef.com</code> / <code>User@123</code><br>
+          Admin: <code>admin@fridgechef.com</code> / <code>Admin@123</code>
+        </div>
+
+        <div class="auth-footer">
+          Don’t have an account? <a href="register.html">Create one here</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+</body>
+</html>

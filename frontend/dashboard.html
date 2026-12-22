@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — FridgeChef</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header fade-up">
+        <div class="page-header-text">
+          <h1 id="welcome-heading">Welcome back</h1>
+          <p>Here’s a snapshot of your fridge and the best recipes you can cook today.</p>
+        </div>
+        <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+          <a href="inventory.html" class="btn btn-primary">+ Add Ingredients</a>
+          <a href="recipes.html" class="btn btn-secondary">All Recommendations</a>
+        </div>
+      </div>
+
+      <!-- Expiry Warning Banner (shown dynamically if items are expiring soon or expired) -->
+      <div id="expiry-alert-slot"></div>
+
+      <!-- Summary Stat Cards -->
+      <section class="stats-grid fade-up">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Ingredients in Fridge</div>
+            <div class="stat-value" id="stat-ingredients">—</div>
+          </div>
+          <div class="stat-icon">🥬</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Available Recipes</div>
+            <div class="stat-value" id="stat-recipes">—</div>
+          </div>
+          <div class="stat-icon cream">🍽️</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Expiring / Expired</div>
+            <div class="stat-value" id="stat-expiring">—</div>
+          </div>
+          <div class="stat-icon warn">⏰</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Saved Favourites</div>
+            <div class="stat-value" id="stat-favourites">—</div>
+          </div>
+          <div class="stat-icon rose">♥</div>
+        </div>
+      </section>
+
+      <!-- Main Two-Column Section -->
+      <section class="dashboard-layout">
+        <!-- Recently Added Ingredients -->
+        <div class="card fade-up">
+          <div class="section-header" style="margin-bottom: 1rem;">
+            <h2 class="section-title" style="font-size: 1.25rem;">Recently Added</h2>
+            <a href="inventory.html" class="btn btn-ghost btn-sm">Manage →</a>
+          </div>
+          <div class="recent-list" id="recent-ingredients-list">
+            <div class="loading-state">
+              <div class="spinner"></div>
+              Loading ingredients...
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Recommended Recipes -->
+        <div class="fade-up">
+          <div class="section-header">
+            <h2 class="section-title">Recommended For You</h2>
+            <a href="recipes.html" class="btn btn-secondary btn-sm">See All Matches →</a>
+          </div>
+          <div class="recipes-grid compact" id="recommended-recipes-grid">
+            <div class="loading-state" style="grid-column: 1 / -1;">
+              <div class="spinner"></div>
+              Calculating recipe matches...
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

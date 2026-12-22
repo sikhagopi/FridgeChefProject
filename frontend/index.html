@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FridgeChef — Smart Recipe Recommendation System</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="fade-up">
+          <div class="hero-eyebrow">
+            <span>🌿</span>
+            <span>Zero Food Waste · Rule-Based Smart Matching</span>
+          </div>
+          <h1>Cook delicious meals from what’s <em>already</em> in your fridge.</h1>
+          <p class="hero-lead">
+            Track your kitchen ingredients, catch expiry dates early, and discover recipes ranked by exact ingredient match — no guesswork, no wasted groceries, and no AI required.
+          </p>
+          <div class="hero-cta">
+            <a href="register.html" class="btn btn-primary btn-lg">Start Cooking Free</a>
+            <a href="recipes.html" class="btn btn-secondary btn-lg">Browse Recipes</a>
+          </div>
+          <div class="hero-trust">
+            <div class="hero-trust-item">
+              <strong id="stat-recipes">6+</strong>
+              <span>Curated Recipes</span>
+            </div>
+            <div class="hero-trust-item">
+              <strong id="stat-categories">6</strong>
+              <span>Meal Categories</span>
+            </div>
+            <div class="hero-trust-item">
+              <strong>100%</strong>
+              <span>Rule-Based Logic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up">
+          <div class="hero-image-frame">
+            <img src="/assets/images/hero-kitchen.jpg" alt="Fresh vegetables, eggs, avocado and herbs on a kitchen table">
+          </div>
+          <div class="hero-floating-card">
+            <div class="match-ring-mini"></div>
+            <div>
+              <strong>Vegetable Omelette</strong>
+              <small>4 of 5 ingredients ready · Add Pepper</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="landing-section alt">
+      <div class="container">
+        <div class="landing-section-head">
+          <h2>How FridgeChef works</h2>
+          <p>Three simple steps to turn everyday fridge contents into thoughtful home-cooked meals.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🥬</div>
+            <h3>1. Stock Your Virtual Fridge</h3>
+            <p>Add ingredients with quantities, units, categories, and expiry dates. Automatic colour-coded alerts warn you before food spoils.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>2. Exact Ingredient Matching</h3>
+            <p>Our transparent rule-based algorithm compares your fridge against our MySQL recipe database and calculates an exact percentage score.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🍳</div>
+            <h3>3. Cook &amp; Save Favourites</h3>
+            <p>See what you already have, what’s missing, and follow clean step-by-step instructions. Bookmark your go-to dishes for later.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formula Spotlight -->
+    <section class="landing-section">
+      <div class="container">
+        <div class="formula-banner">
+          <div>
+            <h3>Transparent, Rule-Based Recommendations</h3>
+            <p>
+              FridgeChef uses pure JavaScript &amp; MySQL set comparison — zero AI, zero machine learning, and zero external APIs. Every match score is easy to understand and verify.
+            </p>
+          </div>
+          <div class="formula-box">
+            <div class="formula-eq">Match % = (Available ÷ Total Required) × 100</div>
+            <div style="opacity: 0.9; font-size: 0.87rem;">
+              Example: Vegetable Omelette requires <strong>5 ingredients</strong> (Egg, Onion, Tomato, Salt, Pepper). If you have <strong>4</strong> in your fridge → <strong>80% Match</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Recipes Preview (Loaded dynamically from MySQL) -->
+    <section class="landing-section alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Popular Recipes</h2>
+            <p style="color: var(--ink-500); font-size: 0.93rem;">Live preview loaded directly from our MySQL recipe database.</p>
+          </div>
+          <a href="recipes.html" class="btn btn-secondary btn-sm">View All Recipes →</a>
+        </div>
+        <div class="recipes-grid" id="landing-recipes-grid">
+          <div class="loading-state" style="grid-column: 1 / -1;">
+            <div class="spinner"></div>
+            Loading recipes...
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script>
+    FC.renderNavbar('home');
+    FC.renderFooter();
+
+    async function loadLandingPreview() {
+      const grid = document.getElementById('landing-recipes-grid');
+      try {
+        const [recipesData, catData] = await Promise.all([
+          FC.request('/recipes'),
+          FC.request('/categories')
+        ]);
+
+        const recipes = recipesData.recipes || [];
+        document.getElementById('stat-recipes').textContent = recipes.length;
+        document.getElementById('stat-categories').textContent = (catData.categories || []).length;
+
+        const preview = recipes.slice(0, 3);
+        if (preview.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <h3>No recipes yet</h3>
+              <p>Sign in as Admin to add recipes to the database.</p>
+            </div>
+          `;
+          return;
+        }
+        grid.innerHTML = preview.map((r) => FC.recipeCardHtml(r)).join('');
+        FC.bindFavouriteButtons(grid);
+      } catch (err) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state-icon">🍽️</div>
+            <h3>Could not connect to the database</h3>
+            <p>${FC.escapeHtml(err.message)}</p>
+          </div>
+        `;
+      }
+    }
+
+    loadLandingPreview();
+  </script>
+</body>
+</html>

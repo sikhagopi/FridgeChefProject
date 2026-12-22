@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favourite Recipes — FridgeChef</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header fade-up">
+        <div class="page-header-text">
+          <h1>Favourite Recipes</h1>
+          <p>Your saved dishes, always updated with your latest fridge match score.</p>
+        </div>
+        <a href="recipes.html" class="btn btn-secondary">Discover More Recipes</a>
+      </div>
+
+      <div class="recipes-grid" id="favourites-grid">
+        <div class="loading-state" style="grid-column: 1 / -1;">
+          <div class="spinner"></div>
+          Loading your favourite recipes...
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/favourites.js"></script>
+</body>
+</html>

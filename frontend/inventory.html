@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Fridge Inventory — FridgeChef</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header fade-up">
+        <div class="page-header-text">
+          <h1>My Fridge Inventory</h1>
+          <p>Track what you have at home and get timely warnings before ingredients expire.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-item-btn">+ Add Ingredient</button>
+      </div>
+
+      <div id="inventory-warning-banner"></div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar fade-up">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="inv-search" class="form-control" placeholder="Search ingredients...">
+        </div>
+        <select id="inv-category-filter" class="form-control">
+          <option value="all">All Categories</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Eggs & Protein">Eggs &amp; Protein</option>
+          <option value="Grains & Bakery">Grains &amp; Bakery</option>
+          <option value="Spices & Condiments">Spices &amp; Condiments</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="inv-expiry-filter" class="form-control">
+          <option value="all">All Freshness</option>
+          <option value="warning">Expiring Soon / Expired</option>
+          <option value="fresh">Fresh Only</option>
+          <option value="expired">Expired Only</option>
+        </select>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="table-card fade-up">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ingredient</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody">
+              <tr>
+                <td colspan="6">
+                  <div class="loading-state">
+                    <div class="spinner"></div>
+                    Loading your fridge inventory...
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Ingredient Modal -->
+  <div class="modal-backdrop" id="ingredient-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Ingredient</h2>
+        <button type="button" class="icon-btn" id="close-modal-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="ingredient-form" novalidate>
+        <div class="modal-body">
+          <div class="form-error" id="modal-error"></div>
+          <input type="hidden" id="edit-inventory-id">
+
+          <div class="form-group">
+            <label class="form-label" for="ing-name">Ingredient Name</label>
+            <input type="text" id="ing-name" class="form-control" list="ingredient-suggestions" placeholder="e.g. Tomato, Egg, Paneer" required>
+            <datalist id="ingredient-suggestions"></datalist>
+            <span class="form-help">Pick from suggestions or type any new ingredient name.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ing-category">Category</label>
+            <select id="ing-category" class="form-control" required>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Eggs & Protein">Eggs &amp; Protein</option>
+              <option value="Grains & Bakery">Grains &amp; Bakery</option>
+              <option value="Spices & Condiments">Spices &amp; Condiments</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="ing-qty">Quantity</label>
+              <input type="number" id="ing-qty" class="form-control" step="0.1" min="0.1" placeholder="e.g. 4" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ing-unit">Unit</label>
+              <select id="ing-unit" class="form-control" required>
+                <option value="pcs">pcs</option>
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="ml">ml</option>
+                <option value="L">L</option>
+                <option value="cups">cups</option>
+                <option value="tbsp">tbsp</option>
+                <option value="tsp">tsp</option>
+                <option value="slices">slices</option>
+                <option value="bunch">bunch</option>
+                <option value="pack">pack</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="ing-expiry">Expiry Date</label>
+            <input type="date" id="ing-expiry" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cream" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-ing-btn">Save Ingredient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/inventory.js"></script>
+</body>
+</html>

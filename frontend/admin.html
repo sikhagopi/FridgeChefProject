@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — FridgeChef</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Admin Login View (shown when not logged in as admin) -->
+      <section id="admin-login-section" style="display: none;">
+        <div class="auth-shell fade-up" style="max-width: 500px; margin: 2rem auto; grid-template-columns: 1fr;">
+          <div class="auth-form-panel">
+            <span class="badge badge-sage" style="width: fit-content; margin-bottom: 0.9rem;">Admin Access</span>
+            <h1>Admin Sign In</h1>
+            <p class="auth-subtitle">Sign in with an administrator account to manage recipes, categories, and registered users.</p>
+
+            <div class="form-error" id="admin-login-error"></div>
+
+            <form id="admin-login-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="admin-email">Admin Email</label>
+                <input type="email" id="admin-email" class="form-control" placeholder="admin@fridgechef.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admin-password">Password</label>
+                <input type="password" id="admin-password" class="form-control" placeholder="Enter admin password" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="admin-login-btn">
+                Sign In to Admin Panel
+              </button>
+            </form>
+
+            <div class="demo-hint">
+              <strong>Sample Admin Credentials:</strong><br>
+              Email: <code>admin@fridgechef.com</code><br>
+              Password: <code>Admin@123</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard View -->
+      <section id="admin-dashboard-section" style="display: none;">
+        <div class="page-header fade-up">
+          <div class="page-header-text">
+            <h1>Admin Panel</h1>
+            <p>Manage FridgeChef recipes, meal categories, and view registered users.</p>
+          </div>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" id="admin-add-cat-btn">+ Add Category</button>
+            <button type="button" class="btn btn-primary" id="admin-add-recipe-btn">+ Add Recipe</button>
+          </div>
+        </div>
+
+        <!-- Admin Stats -->
+        <div class="stats-grid fade-up">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Registered Users</div>
+              <div class="stat-value" id="adm-stat-users">—</div>
+            </div>
+            <div class="stat-icon">👥</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Recipes</div>
+              <div class="stat-value" id="adm-stat-recipes">—</div>
+            </div>
+            <div class="stat-icon cream">🍽️</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Recipe Categories</div>
+              <div class="stat-value" id="adm-stat-categories">—</div>
+            </div>
+            <div class="stat-icon">🏷️</div>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Master Ingredients</div>
+              <div class="stat-value" id="adm-stat-ingredients">—</div>
+            </div>
+            <div class="stat-icon">🥕</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="recipes">Recipes</button>
+          <button type="button" class="tab-btn" data-tab="categories">Categories</button>
+          <button type="button" class="tab-btn" data-tab="users">Registered Users</button>
+        </div>
+
+        <!-- Tab 1: Recipes -->
+        <div class="tab-panel active" id="tab-recipes">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Recipe</th>
+                    <th>Category</th>
+                    <th>Time</th>
+                    <th>Ingredients</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-recipes-tbody">
+                  <tr><td colspan="5"><div class="loading-state"><div class="spinner"></div>Loading recipes...</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Categories -->
+        <div class="tab-panel" id="tab-categories">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Recipes Count</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-categories-tbody">
+                  <tr><td colspan="4"><div class="loading-state"><div class="spinner"></div>Loading categories...</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Registered Users -->
+        <div class="tab-panel" id="tab-users">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Fridge Items</th>
+                    <th>Favourites</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-tbody">
+                  <tr><td colspan="6"><div class="loading-state"><div class="spinner"></div>Loading users...</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Add / Edit Recipe Modal -->
+  <div class="modal-backdrop" id="recipe-modal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="recipe-modal-title">Add Recipe</h2>
+        <button type="button" class="icon-btn" data-close-modal="recipe-modal">✕</button>
+      </div>
+      <form id="admin-recipe-form" novalidate>
+        <div class="modal-body">
+          <div class="form-error" id="recipe-modal-error"></div>
+          <input type="hidden" id="edit-recipe-id">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="rec-name">Recipe Name</label>
+              <input type="text" id="rec-name" class="form-control" placeholder="e.g. Classic Veg Pasta" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rec-category">Category</label>
+              <select id="rec-category" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rec-desc">Short Description</label>
+            <textarea id="rec-desc" class="form-control" style="min-height: 74px;" placeholder="Describe the dish in 1–2 sentences..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rec-image">Image URL / Local Path</label>
+            <input type="text" id="rec-image" class="form-control" placeholder="/assets/images/vegetable-omelette.jpg">
+            <span class="form-help">Built-in images: <code>/assets/images/vegetable-omelette.jpg</code>, <code>avocado-toast.jpg</code>, <code>garden-salad.jpg</code>, <code>vegetable-stir-fry.jpg</code>, <code>paneer-bhurji.jpg</code>, <code>hero-kitchen.jpg</code></span>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="rec-prep">Prep Time (min)</label>
+              <input type="number" id="rec-prep" class="form-control" min="1" value="10" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rec-cook">Cook Time (min)</label>
+              <input type="number" id="rec-cook" class="form-control" min="0" value="15" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rec-servings">Servings</label>
+              <input type="number" id="rec-servings" class="form-control" min="1" value="2" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Required Ingredients</label>
+            <div class="ingredient-rows" id="recipe-ingredients-container"></div>
+            <button type="button" class="btn btn-cream btn-sm" id="add-ing-row-btn">+ Add Ingredient Row</button>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="rec-instructions">Cooking Instructions (one step per line)</label>
+            <textarea id="rec-instructions" class="form-control" style="min-height: 130px;" placeholder="Chop all vegetables finely.&#10;Heat oil in a pan over medium flame.&#10;Cook until golden and serve warm." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cream" data-close-modal="recipe-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-recipe-btn">Save Recipe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Category Modal -->
+  <div class="modal-backdrop" id="category-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="cat-modal-title">Add Category</h2>
+        <button type="button" class="icon-btn" data-close-modal="category-modal">✕</button>
+      </div>
+      <form id="admin-cat-form" novalidate>
+        <div class="modal-body">
+          <div class="form-error" id="cat-modal-error"></div>
+          <input type="hidden" id="edit-cat-id">
+
+          <div class="form-group">
+            <label class="form-label" for="cat-name">Category Name</label>
+            <input type="text" id="cat-name" class="form-control" placeholder="e.g. Desserts" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="cat-desc">Description (optional)</label>
+            <textarea id="cat-desc" class="form-control" style="min-height: 80px;" placeholder="Short note about this recipe category..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cream" data-close-modal="category-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-cat-btn">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
